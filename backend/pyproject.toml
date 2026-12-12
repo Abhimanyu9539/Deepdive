@@ -15,6 +15,7 @@ dependencies = [
 [dependency-groups]
 dev = [
     "pytest>=9.2",
+    "pytest-asyncio>=1.5",
 ]
 
 [tool.uv]
@@ -23,4 +24,6 @@ python-preference = "system" # use the Python installed on Windows; the one uv d
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+asyncio_mode = "auto" # lets tests be "async def"
+asyncio_default_fixture_loop_scope = "function" # each test starts fresh; pytest warns if this is not set
 pythonpath = ["."] # lets tests write "from app..."
