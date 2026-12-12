@@ -6,6 +6,7 @@ requires-python = ">=3.13"
 
 # Libraries the app needs to run
 dependencies = [
+    "langchain-openai>=1.8.11",
     "pydantic>=2.14",
     "pydantic-settings>=2.16",
 ]
@@ -18,6 +19,7 @@ dev = [
 
 [tool.uv]
 native-tls = true # trust the certificates Windows trusts; downloads fail on this computer without it
+python-preference = "system" # use the Python installed on Windows; the one uv downloads crashes here on secure connections
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
