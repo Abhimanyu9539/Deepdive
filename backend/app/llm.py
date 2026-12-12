@@ -7,6 +7,10 @@ from langchain_openai import ChatOpenAI
 
 Role = Literal["writer", "checker"]
 
+# Extra OpenRouter options for the writer. Thinking is billed as output, so keep it short.
+# require_parameters picks only providers that support everything we ask for.
+WRITER_OPTIONS = {"reasoning": {"effort": "low"}, "provider": {"require_parameters": True}}
+
 
 class MissingKey(ValueError):
     """A key we need is not in .env."""
@@ -22,4 +26,5 @@ def get_model(role: Role) -> ChatOpenAI:
         model=names[role],
         base_url=settings.open_router_url,  # OpenRouter accepts the same requests as OpenAI
         api_key=settings.open_router_api_key,
+        extra_body=WRITER_OPTIONS if role == "writer" else None,
     )
