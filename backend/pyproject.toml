@@ -1,0 +1,24 @@
+[project]
+name = "deepdive"
+version = "0.1.0"
+description = "Research reports where every claim is checked against its source"
+requires-python = ">=3.13"
+
+# Libraries the app needs to run
+dependencies = [
+    "pydantic>=2.14",
+    "pydantic-settings>=2.16",
+]
+
+# Tools only developers need
+[dependency-groups]
+dev = [
+    "pytest>=9.2",
+]
+
+[tool.uv]
+native-tls = true # trust the certificates Windows trusts; downloads fail on this computer without it
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."] # lets tests write "from app..."

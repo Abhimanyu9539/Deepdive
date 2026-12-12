@@ -1,0 +1,21 @@
+# Secrets: API keys live here, so these must never be committed
+.env
+.env.*
+!.env.example
+
+# Data the app creates while running
+data/
+mlflow.db
+mlartifacts/
+
+# Python
+.venv/
+__pycache__/
+.pytest_cache/
+
+# React
+node_modules/
+dist/
+
+# Planning notes and mockups: kept on this computer only
+Docs/
